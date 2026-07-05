@@ -1,0 +1,17 @@
+{
+  "name": "Taran Cakers",
+  "short_name": "Taran Cakers",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#F7F1EA",
+  "theme_color": "#8B5E3C",
+  "description": "Responsive bakery web app for Android and iPhone browsers.",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

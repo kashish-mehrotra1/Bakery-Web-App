@@ -1,0 +1,44 @@
+name: Deploy Firebase (manual)
+
+on:
+  workflow_dispatch: {}
+  push:
+    branches:
+      - feature/firebase-backend
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      - name: Authenticate to GCP
+        uses: google-github-actions/auth@v1
+        with:
+          credentials_json: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+
+      - name: Install firebase-tools
+        run: npm install -g firebase-tools
+
+      - name: Install functions deps
+        working-directory: luxury_bakery_flutter/functions
+        run: npm ci
+
+      - name: Deploy Firestore rules and Functions
+        env:
+          FIREBASE_PROJECT: ${{ secrets.FIREBASE_PROJECT }}
+        run: |
+          firebase deploy --only firestore:rules,functions --project "$FIREBASE_PROJECT"
+
+    # Notes: Create two repository secrets before running this workflow:
+    # - FIREBASE_SERVICE_ACCOUNT: JSON service account key with roles/editor (or narrower)
+    # - FIREBASE_PROJECT: your Firebase project id
